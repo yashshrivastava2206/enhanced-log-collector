@@ -5,11 +5,12 @@
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_DIR="$(dirname "$SCRIPT_DIR")"
-LOG_SCRIPT="${REPO_DIR}/bin/logCollector.sh"
+LOG_SCRIPT="${REPO_DIR}/bin/logCollector-V4.sh"
 TEST_OUTPUT="${SCRIPT_DIR}/output/formats"
 
 mkdir -p "$TEST_OUTPUT"
 export BASE_LOG_DIR="$TEST_OUTPUT"
+export LOG_COLLECTOR_CONFIG=none MIN_FREE_DISK_MB=1  # isolate from host config
 
 GREEN='\033[0;32m'
 RED='\033[0;31m'

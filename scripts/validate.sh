@@ -48,7 +48,7 @@ fi
 # Check required files exist
 echo -e "${YELLOW}[3/6] Checking required files...${NC}"
 REQUIRED_FILES=(
-    "bin/logCollector.sh"
+    "bin/logCollector-V4.sh"
     "config/logCollector.conf.example"
     "Makefile"
     "README.md"
@@ -99,7 +99,7 @@ done
 
 # Check permissions
 echo -e "${YELLOW}[6/6] Checking script permissions...${NC}"
-if [[ -x "${REPO_DIR}/bin/logCollector.sh" ]]; then
+if [[ -x "${REPO_DIR}/bin/logCollector-V4.sh" ]]; then
     echo -e "${GREEN}✓ logCollector.sh is executable${NC}"
 else
     echo -e "${RED}✗ logCollector.sh is not executable${NC}"

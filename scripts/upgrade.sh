@@ -57,7 +57,7 @@ fi
 
 # Upgrade script
 echo -e "${YELLOW}[2/5] Upgrading script...${NC}"
-cp "${REPO_DIR}/bin/logCollector.sh" "${PREFIX}/logCollector.sh"
+cp "${REPO_DIR}/bin/logCollector-V4.sh" "${PREFIX}/logCollector.sh"
 chmod 755 "${PREFIX}/logCollector.sh"
 chown root:root "${PREFIX}/logCollector.sh"
 echo -e "${GREEN}✓ Script upgraded${NC}"

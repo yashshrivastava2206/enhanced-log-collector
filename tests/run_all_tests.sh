@@ -32,6 +32,9 @@ TESTS=(
     "test_rotation.sh"
     "test_compression.sh"
     "test_formats.sh"
+    "test_security.sh"
+    "test_concurrency.sh"
+    "test_cli.sh"
 )
 
 for test in "${TESTS[@]}"; do

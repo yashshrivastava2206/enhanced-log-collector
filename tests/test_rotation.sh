@@ -5,12 +5,13 @@
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_DIR="$(dirname "$SCRIPT_DIR")"
-LOG_SCRIPT="${REPO_DIR}/bin/logCollector.sh"
+LOG_SCRIPT="${REPO_DIR}/bin/logCollector-V4.sh"
 TEST_OUTPUT="${SCRIPT_DIR}/output/rotation"
 
 # Setup
 mkdir -p "$TEST_OUTPUT"
 export BASE_LOG_DIR="$TEST_OUTPUT"
+export LOG_COLLECTOR_CONFIG=none MIN_FREE_DISK_MB=1  # isolate from host config
 export MAX_LOG_SIZE_MB=1  # Small size for testing
 
 GREEN='\033[0;32m'
@@ -39,7 +40,7 @@ test_result $? "Log file created"
 
 # Test 2: Generate large enough file
 LOGFILE="${TEST_OUTPUT}/test-rotation/current/test.sh_$(date +%Y-%m-%d).log"
-for i in {1..5000}; do
+for i in {1..20000}; do
     echo "Large log entry with padding xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx $i" >> "$LOGFILE"
 done
 

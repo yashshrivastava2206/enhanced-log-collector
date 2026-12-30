@@ -1,0 +1,19 @@
+#!/bin/bash
+################################################################################
+# pre-push hook: only `main` and release tags (v*) may be pushed to the remote
+# named "public". Install with:  make install-hooks
+################################################################################
+
+PUBLIC_REMOTE="${PUBLIC_REMOTE:-public}"
+
+[[ "$1" == "$PUBLIC_REMOTE" ]] || exit 0
+
+while read -r _local_ref local_sha remote_ref _remote_sha; do
+    # Deleting a ref (all-zero local sha) is always allowed: it removes things from public
+    [[ "$local_sha" =~ ^0+$ ]] && continue
+    if [[ "$remote_ref" != "refs/heads/main" && "$remote_ref" != refs/tags/v* ]]; then
+        echo "Blocked: only main and v* tags may be pushed to '$PUBLIC_REMOTE' (tried: $remote_ref)" >&2
+        exit 1
+    fi
+done
+exit 0

@@ -20,7 +20,7 @@ LOG_DIR="/var/log"
 BACKUP_DIR="/opt/backups/logcollector"
 
 echo -e "${GREEN}╔════════════════════════════════════════════════════════════╗${NC}"
-echo -e "${GREEN}║     Enhanced Log Collector Installation v2.0              ║${NC}"
+echo -e "${GREEN}║     Enhanced Log Collector Installation v4.0              ║${NC}"
 echo -e "${GREEN}╚════════════════════════════════════════════════════════════╝${NC}"
 echo ""
 
@@ -63,7 +63,7 @@ echo -e "${GREEN}✓ Directories created${NC}"
 
 # Install main script
 echo -e "${YELLOW}[4/6] Installing logCollector.sh...${NC}"
-cp "${REPO_DIR}/bin/logCollector.sh" "${PREFIX}/logCollector.sh"
+cp "${REPO_DIR}/bin/logCollector-V4.sh" "${PREFIX}/logCollector.sh"
 chmod 755 "${PREFIX}/logCollector.sh"
 chown root:root "${PREFIX}/logCollector.sh"
 echo -e "${GREEN}✓ Script installed to ${PREFIX}/logCollector.sh${NC}"
